@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H,K\\in M_d(\\mathbb C)$ be Hermitian",
+      "id": "domain",
+      "lean_fragment": "∀ (d : ℕ) (H K : Matrix (Fin d) (Fin d) ℂ),\n    H.IsHermitian → K.IsHermitian →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "be the sum of the $\\binom{14}{4}=1001$ ordered matrix products with ten copies of $A$ and four copies of $B$.",
+      "id": "ordered-words",
+      "lean_fragment": "((bmvWords 10 4).map fun w => (Matrix.trace (bmvEval A B w)).re).sum / 1001",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Tr} e^{10H+4K} \\le \\frac{1}{1001}\\operatorname{Tr} S_{14,4}(e^H,e^K)",
+      "id": "exponential-lower-bound",
+      "lean_fragment": "(Matrix.trace (NormedSpace.exp ((10 : ℝ) • H + (4 : ℝ) • K))).re ≤\n      bmvMeanTenFour (NormedSpace.exp H) (NormedSpace.exp K)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b6b84789e44dd8a93b75eca4c5a50269b4db00e0",
+  "reading": {
+    "en": {
+      "contribution": "The formal target expresses the lower inequality at bidegree (10,4) for all finite complex dimensions. Its word list counts every choice of four positions once. Taking real parts gives the ordinary real trace comparison because reversal conjugates the word traces.",
+      "credit": "Daniel Hägele proposed the general refinement, recorded in Open Quantum Problems Problem 40 and in Equation (1) on page 2 of arXiv:2611.00129v1. This bidegree is obtained by specialization. Theorem 1 covers this bidegree in dimensions at most two and Section 7 gives other examples beyond that theorem. Lemma 2 supplies the exponential comparison from the stronger product comparison. The fixed trureturing revision gives both inequalities as RefinedBMV.product_bound104 and RefinedBMV.exponential_bound104.",
+      "motivation": "Hägele’s refinement compares the trace of the exponential of a Hermitian matrix sum with the mean over all ordered products of the two exponential factors. This instance fixes ten first letters and four second letters.",
+      "statement": "Let $H,K\\in M_d(\\mathbb C)$ be Hermitian and put $A=e^H$, $B=e^K$. Let $S_{14,4}(A,B)$ be the sum of the $\\binom{14}{4}=1001$ ordered matrix products with ten copies of $A$ and four copies of $B$. Does the lower bound\n$$\n\\operatorname{Tr} e^{10H+4K} \\le \\frac{1}{1001}\\operatorname{Tr} S_{14,4}(e^H,e^K)\n$$\nhold for every finite dimension $d$ and every such pair $H,K$?",
+      "title": "The refined Bessis–Moussa–Villani lower bound at (10,4) in all finite dimensions"
+    },
+    "zh": {
+      "contribution": "Lean 命题给出 (10,4) 在任意有限复维数下的指数迹下界。四个第二因子的位置每选一次便计一项，反转词把迹变为复共轭，故取实部等价于原来的实数不等式。",
+      "credit": "Daniel Hägele 提出一般精化猜想，见 Open Quantum Problems 第 40 题和 arXiv:2611.00129v1 第 2 页式 (1)。(10,4) 由一般式代入得到，Theorem 1 对它覆盖至多二维，§7 点名其余参数。Lemma 2 给出从更强乘积界到指数迹下界的蕴含。固定 trureturing 提交中的 RefinedBMV.product_bound104 与 RefinedBMV.exponential_bound104 分别给出这两个界。",
+      "motivation": "Hägele 的精化猜想比较厄米矩阵和的指数迹与两个指数因子的全体有序乘积的平均迹。本题取十个第一因子和四个第二因子。",
+      "statement": "设 $H,K\\in M_d(\\mathbb C)$ 为 Hermitian（厄米）矩阵，令 $A=e^H$、$B=e^K$。令 $S_{14,4}(A,B)$ 为由十个 $A$ 与四个 $B$ 排列而成的 $\\binom{14}{4}=1001$ 个有序矩阵乘积之和。对每个有限维数 $d$ 和每对这样的 $H,K$，下界\n$$\n\\operatorname{Tr} e^{10H+4K} \\le \\frac{1}{1001}\\operatorname{Tr} S_{14,4}(e^H,e^K)\n$$\n是否成立？",
+      "title": "任意有限维数中 (10,4) 的精化 Bessis–Moussa–Villani 下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-005621-C970-RefinedBMV104AllDimensions",
+  "review_scope": {
+    "boundary_cases": "For Fin 0 the unnormalized trace is an empty sum. Both terms are zero, so including this size is a conservative extension of the positive-size interpretation. Direct Lean simplification verified equality in this case.",
+    "correspondence": {
+      "conclusion": "The ordinary trace of exp(10H+4K) is at most the sum of the traces of all 1001 words divided by 1001. The direction and both sides of the lower inequality agree.",
+      "correspondence": "The Fin d indices realize a d by d matrix in every finite size. List labels true and false denote exp H and exp K. Additivity of the real part, conjugation under word reversal, and Hermitian symmetry of the left exponential identify the Lean comparison with the manuscript.",
+      "definitions": "The first factor is exp H and the second exp K. The first-letter recursion lists every ordered word of the specified counts, and bmvEval multiplies the factors in that order. Matrix.trace is unnormalized.",
+      "hypotheses": "The domain is a pair of Hermitian square complex matrices of the same finite size. The target imposes no commutation, invertibility, or positivity requirement on H and K themselves.",
+      "reviewer": "site-review-kT4ACx0jA-XHw8XlZb3_OjKgtym-q9kZuVQDsalm4Sc",
+      "scope": "Theorem 1 covers (10,4) for d at most two. The counts have minimum four and total fourteen, so its other clauses do not cover all dimensions. Section 7(iii) lists (3,3) and (4,3) at d at least four and (4,4), (5,3), and (3,5) as the first omissions at d equal to three.",
+      "source_statement": "Equation (1), left side, on page 2 of arXiv:2611.00129v1 is the general lower inequality L_{n,m} for Hermitian alpha and beta. The occurrence of (10,4) in the frozen manuscript is a specialization of that formula."
+    },
+    "dependencies": "The target uses Mathlib’s matrix exponential, complex matrices and traces, plus the explicit word list and evaluator. The independent proof uses the pinned trureturing exponential theorem after identifying both recursions and dividing its scaled inequality by 1001.",
+    "domains": "Every natural d and two square matrices Fin d by Fin d over the complex numbers, with the two Hermitian hypotheses and no restriction on either spectrum.",
+    "nonvacuity": "In each positive dimension the two Hermitian hypotheses hold for zero matrices and for arbitrary real diagonal matrices. In dimension at least two the domain includes noncommuting Hermitian pairs. The averaging denominator is the positive integer 1001.",
+    "preparer": "site-publication-b6b84789e44dd8a93b75eca4c5a50269b4db00e0",
+    "reviewer": "site-review-kT4ACx0jA-XHw8XlZb3_OjKgtym-q9kZuVQDsalm4Sc",
+    "source_sha256": "401b82178f3a2bda298fb5097a823aa273d2cc5460e23181629f6803171a5644",
+    "target_digest": "40c43666a4ac7e75a96519085ee041f16672dd72da9e4d5af0347de4a6a7fdb9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Hägele"
+    ],
+    "locator": "arXiv:2611.00129v1, §1, p. 2, Equation (1), left inequality (L_{n,m}), specialized to (10,4). Theorem 1 covers min(n,m) ≤ 2 in any size, all counts for d ≤ 2, and n + m ≤ 7 for d = 3. The all-dimensional (10,4) case lies outside this coverage. §7(iii), p. 8 names other parameter cases.",
+    "path": "README.md",
+    "prior_credit": "Hägele posed the refined conjecture (Open Quantum Problems, Problem 40) and proved Lemma 2 in the cited preprint, using the Araki–Lieb–Thirring inequality and the Lie–Trotter formula. At trureturing commit 5946c2135a8058501e3e5253290a7f766ae1443c, RefinedBMV.TenFour.product_bound104 proves the stronger product bound for all finite PSD pairs, including singular pairs. RefinedBMV.TenFour.exponential_bound104 proves the exponential comparison for the same word sum on Hermitian inputs.",
+    "revision": "b6b84789e44dd8a93b75eca4c5a50269b4db00e0",
+    "sha256": "401b82178f3a2bda298fb5097a823aa273d2cc5460e23181629f6803171a5644"
+  },
+  "source_digest": "401b82178f3a2bda298fb5097a823aa273d2cc5460e23181629f6803171a5644",
+  "sources": {
+    "README.md": {
+      "sha256": "401b82178f3a2bda298fb5097a823aa273d2cc5460e23181629f6803171a5644"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Normed.Algebra.MatrixExponential\n\n/-- Each list is an ordered word. The first count is the number of `true` letters,\nand the second count is the number of `false` letters. -/\ndef bmvWords : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, m + 1 => (bmvWords 0 m).map (false :: ·)\n  | n + 1, 0 => (bmvWords n 0).map (true :: ·)\n  | n + 1, m + 1 =>\n    (bmvWords n (m + 1)).map (true :: ·) ++\n      (bmvWords (n + 1) m).map (false :: ·)\n\n/-- Evaluate an ordered word with `true` standing for A and `false` for B. -/\ndef bmvEval {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * bmvEval A B w\n  | false :: w => B * bmvEval A B w\n\n/-- The mean of the real parts of the `14.choose 4 = 1001` ordered word traces. -/\nnoncomputable def bmvMeanTenFour {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  ((bmvWords 10 4).map fun w => (Matrix.trace (bmvEval A B w)).re).sum / 1001\n\n/-- Hägele's refined Bessis–Moussa–Villani lower bound at (10,4). -/\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (H K : Matrix (Fin d) (Fin d) ℂ),\n    H.IsHermitian → K.IsHermitian →\n    (Matrix.trace (NormedSpace.exp ((10 : ℝ) • H + (4 : ℝ) • K))).re ≤\n      bmvMeanTenFour (NormedSpace.exp H) (NormedSpace.exp K)\n",
+    "state": "preparing",
+    "target_digest": "40c43666a4ac7e75a96519085ee041f16672dd72da9e4d5af0347de4a6a7fdb9"
+  },
+  "target_id": "proposition"
+}

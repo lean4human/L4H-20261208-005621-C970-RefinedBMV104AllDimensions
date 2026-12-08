@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With the empty index type the left trace and all ordered-word traces equal zero.",
+      "clause": "domain",
+      "conclusion": "Every input pair satisfying the hypotheses is compared using its own exponentials and the trace of its scaled sum.",
+      "definitions": "Fin d is the d-element index type and both domain matrices use it for both indices.",
+      "dependencies": "The target uses Mathlib for Matrix, IsHermitian, NormedSpace.exp and ordinary trace.",
+      "hypotheses": "Both independent IsHermitian implications retain exactly the adjoint equalities on the two matrices in the manuscript.",
+      "nonvacuity": "Taking H and K equal to zero gives an admissible pair in every size. Larger sizes also admit noncommuting pairs.",
+      "quantifiers": "Every finite size and every ordered pair of square complex matrices of that same size are quantified.",
+      "scope_and_credit": "Hägele’s Equation (1) gives this Hermitian domain. His Theorem 1 includes (10,4) only through the d at most two clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The word recursion gives one empty word when both counts vanish and one word when just one count vanishes. At (10,4), independent Lean evaluation gives 1001 words of length fourteen, closed under reversal.",
+      "clause": "ordered-words",
+      "conclusion": "The trace of S_{14,4} equals the sum of all the word traces by linearity, and the division computes their arithmetic mean.",
+      "definitions": "bmvWords puts true or false at the head according to the remaining counts. bmvEval replaces true by A and false by B, multiplies in order and assigns the identity to the empty word.",
+      "dependencies": "Only the explicit Boolean word recurrence, the ordered matrix evaluator, Mathlib trace, and real arithmetic are needed to define the average.",
+      "hypotheses": "The enumeration uses only the two counts. It preserves multiplicities of products even when two different words evaluate to the same matrix.",
+      "nonvacuity": "The 1001 actual position choices produce a finite nonempty list and a nonzero denominator.",
+      "quantifiers": "The enumeration covers every four-element subset of the fourteen positions exactly once, with no identification by rotation.",
+      "scope_and_credit": "The word sum is Hägele’s S_{n+m,m} with n equal to ten and m equal to four, and the position convention matches that of Section 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sides vanish for zero-dimensional matrices. For commuting Hermitian matrices every word product equals exp(10H+4K), giving equality.",
+      "clause": "exponential-lower-bound",
+      "conclusion": "Taking real parts on both sides preserves the stated real inequality. The real part of the trace of the word sum equals the sum of the real parts of the word traces.",
+      "definitions": "Real scalar multiplication forms the Hermitian matrix 10H+4K and NormedSpace.exp is the matrix exponential. The right term specializes the word mean to the two exponential factors.",
+      "dependencies": "Lemma 2 uses Araki–Lieb–Thirring and Lie–Trotter to compare the exponential trace with the trace of (exp((5/2)H) exp K)^4. The pinned upstream carries out the needed quartic comparison via dyadic Lie–Trotter and proves the scaled target directly.",
+      "hypotheses": "Hermiticity ensures each exponentiated factor is Hermitian. Reversal of a word takes its trace to the conjugate, and the left exponential is itself Hermitian.",
+      "nonvacuity": "Noncommuting Hermitian matrices give admissible inputs and the target asserts the comparison for these as well as commuting inputs.",
+      "quantifiers": "The lower inequality is universal in size and in both Hermitian inputs, with the two word counts fixed.",
+      "scope_and_credit": "This is L_{10,4}, the specialization of the general lower bound in Daniel Hägele’s Equation (1). Section 7 does not enumerate (10,4). The later all-dimensional solution is RefinedBMV.exponential_bound104 at the pinned trureturing revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5aaa704ec88edda2cf76f2cb905fddee0a693ea71beaa0b311038415c8568aa9",
+  "repository": "lean4human/L4H-20261208-005621-C970-RefinedBMV104AllDimensions",
+  "reviewer_operation": "site-review-kT4ACx0jA-XHw8XlZb3_OjKgtym-q9kZuVQDsalm4Sc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The three clauses cover the universal domain and both Hermitian hypotheses, the complete definition and normalization of the ordered-word sum, and the direction of the exponential trace comparison. I read Equation (1), Theorem 1, Lemma 2, and Section 7 of the fixed arXiv version. The source specializes the general lower bound at (10,4). Its upper inequality is a separate statement. The trace is real by adjoints and word reversal, and Fin 0 gives equality of empty sums. Independent Lean evaluation checked the word counts, the full list of four-position choices, and closure under reversal. Theorem 1 only settles this bidegree in sizes at most two, and the credit for the all-dimensional exponential comparison is the pinned trureturing theorem.",
+  "source_digest": "401b82178f3a2bda298fb5097a823aa273d2cc5460e23181629f6803171a5644",
+  "target_id": "proposition"
+}

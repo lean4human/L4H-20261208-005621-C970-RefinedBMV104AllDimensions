@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-005621-C970-RefinedBMV104AllDimensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H,K\\in M_d(\\mathbb C)$ be Hermitian and put $A=e^H$, $B=e^K$. Let $S_{14,4}(A,B)$ be the sum of the $\\binom{14}{4}=1001$ ordered matrix products with ten copies of $A$ and four copies of $B$. Does the lower bound\n$$\n\\operatorname{Tr} e^{10H+4K} \\le \\frac{1}{1001}\\operatorname{Tr} S_{14,4}(e^H,e^K)\n$$\nhold for every finite dimension $d$ and every such pair $H,K$?",
+          "title": "The refined Bessis–Moussa–Villani lower bound at (10,4) in all finite dimensions",
+          "value": "This case extends the lower comparison beyond the word counts covered by Theorem 1 in arbitrary dimension. It compares an exponential of a matrix sum to the average over all placements of four factors of the second exponential."
+        },
+        "zh": {
+          "statement": "设 $H,K\\in M_d(\\mathbb C)$ 为 Hermitian（厄米）矩阵，令 $A=e^H$、$B=e^K$。令 $S_{14,4}(A,B)$ 为由十个 $A$ 与四个 $B$ 排列而成的 $\\binom{14}{4}=1001$ 个有序矩阵乘积之和。对每个有限维数 $d$ 和每对这样的 $H,K$，下界\n$$\n\\operatorname{Tr} e^{10H+4K} \\le \\frac{1}{1001}\\operatorname{Tr} S_{14,4}(e^H,e^K)\n$$\n是否成立？",
+          "title": "任意有限维数中 (10,4) 的精化 Bessis–Moussa–Villani 下界",
+          "value": "这一特例把任意维数下的下界推进到 Theorem 1 所覆盖的词中字母计数之外。它把矩阵和的指数迹与第二种指数因子出现于任意四个位置时的乘积迹平均值联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Hägele"
+        ],
+        "locator": "arXiv:2611.00129v1, §1, p. 2, Equation (1), left inequality (L_{n,m}), specialized to (10,4). Theorem 1 covers min(n,m) ≤ 2 in any size, all counts for d ≤ 2, and n + m ≤ 7 for d = 3. The all-dimensional (10,4) case lies outside this coverage. §7(iii), p. 8 names other parameter cases.",
+        "path": "README.md",
+        "prior_credit": "Hägele posed the refined conjecture (Open Quantum Problems, Problem 40) and proved Lemma 2 in the cited preprint, using the Araki–Lieb–Thirring inequality and the Lie–Trotter formula. At trureturing commit 5946c2135a8058501e3e5253290a7f766ae1443c, RefinedBMV.TenFour.product_bound104 proves the stronger product bound for all finite PSD pairs, including singular pairs. RefinedBMV.TenFour.exponential_bound104 proves the exponential comparison for the same word sum on Hermitian inputs.",
+        "revision": "b6b84789e44dd8a93b75eca4c5a50269b4db00e0",
+        "sha256": "401b82178f3a2bda298fb5097a823aa273d2cc5460e23181629f6803171a5644"
+      },
+      "state": "preparing",
+      "target_digest": "40c43666a4ac7e75a96519085ee041f16672dd72da9e4d5af0347de4a6a7fdb9"
+    }
+  }
 }

@@ -24,6 +24,30 @@
           "value": "这一特例把任意维数下的下界推进到 Theorem 1 所覆盖的词中字母计数之外。它把矩阵和的指数迹与第二种指数因子出现于任意四个位置时的乘积迹平均值联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "For Fin 0 the unnormalized trace is an empty sum. Both terms are zero, so including this size is a conservative extension of the positive-size interpretation. Direct Lean simplification verified equality in this case.",
+        "correspondence": {
+          "conclusion": "The ordinary trace of exp(10H+4K) is at most the sum of the traces of all 1001 words divided by 1001. The direction and both sides of the lower inequality agree.",
+          "correspondence": "The Fin d indices realize a d by d matrix in every finite size. List labels true and false denote exp H and exp K. Additivity of the real part, conjugation under word reversal, and Hermitian symmetry of the left exponential identify the Lean comparison with the manuscript.",
+          "definitions": "The first factor is exp H and the second exp K. The first-letter recursion lists every ordered word of the specified counts, and bmvEval multiplies the factors in that order. Matrix.trace is unnormalized.",
+          "hypotheses": "The domain is a pair of Hermitian square complex matrices of the same finite size. The target imposes no commutation, invertibility, or positivity requirement on H and K themselves.",
+          "reviewer": "site-review-kT4ACx0jA-XHw8XlZb3_OjKgtym-q9kZuVQDsalm4Sc",
+          "scope": "Theorem 1 covers (10,4) for d at most two. The counts have minimum four and total fourteen, so its other clauses do not cover all dimensions. Section 7(iii) lists (3,3) and (4,3) at d at least four and (4,4), (5,3), and (3,5) as the first omissions at d equal to three.",
+          "source_statement": "Equation (1), left side, on page 2 of arXiv:2611.00129v1 is the general lower inequality L_{n,m} for Hermitian alpha and beta. The occurrence of (10,4) in the frozen manuscript is a specialization of that formula."
+        },
+        "dependencies": "The target uses Mathlib’s matrix exponential, complex matrices and traces, plus the explicit word list and evaluator. The independent proof uses the pinned trureturing exponential theorem after identifying both recursions and dividing its scaled inequality by 1001.",
+        "domains": "Every natural d and two square matrices Fin d by Fin d over the complex numbers, with the two Hermitian hypotheses and no restriction on either spectrum.",
+        "evidence": {
+          "audit_sha256": "3745c63d497aad9b70d8fbb6ed34f7f8eb1dfda326990d7e7f63423268dc0944",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5aaa704ec88edda2cf76f2cb905fddee0a693ea71beaa0b311038415c8568aa9"
+        },
+        "nonvacuity": "In each positive dimension the two Hermitian hypotheses hold for zero matrices and for arbitrary real diagonal matrices. In dimension at least two the domain includes noncommuting Hermitian pairs. The averaging denominator is the positive integer 1001.",
+        "preparer": "site-publication-b6b84789e44dd8a93b75eca4c5a50269b4db00e0",
+        "reviewer": "site-review-kT4ACx0jA-XHw8XlZb3_OjKgtym-q9kZuVQDsalm4Sc",
+        "source_sha256": "401b82178f3a2bda298fb5097a823aa273d2cc5460e23181629f6803171a5644",
+        "target_digest": "40c43666a4ac7e75a96519085ee041f16672dd72da9e4d5af0347de4a6a7fdb9"
+      },
       "source": {
         "authors": [
           "Daniel Hägele"
@@ -34,7 +58,7 @@
         "revision": "b6b84789e44dd8a93b75eca4c5a50269b4db00e0",
         "sha256": "401b82178f3a2bda298fb5097a823aa273d2cc5460e23181629f6803171a5644"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "40c43666a4ac7e75a96519085ee041f16672dd72da9e4d5af0347de4a6a7fdb9"
     }
   }
